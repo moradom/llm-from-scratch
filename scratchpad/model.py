@@ -100,7 +100,8 @@ class Block(nn.Module):
         x = x + self.mlp(self.ln_2(x))    # MLP with residual connection
         return x
 
-config = GPTConfig()
-model = GPT(config)
-n_params = sum(p.numel() for p in model.parameters())
-print(f"Parameters: {n_params / 1e6:.1f}M")  # ~10.8M
+if __name__ == '__main__':
+    config = GPTConfig()
+    model = GPT(config)
+    n_params = sum(p.numel() for p in model.parameters())
+    print(f"Parameters: {n_params / 1e6:.1f}M")  # ~10.8M
